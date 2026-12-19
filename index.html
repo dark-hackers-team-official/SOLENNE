@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLENNE — Private Concierge 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#fdf8f3;
+    --paper:#ffffff;
+    --cream:#f6ede2;
+    --ink:#2a1f1a;
+    --muted:#8a7768;
+    --line:#eadfd2;
+    --rose:#b04a3c;
+    --rose-dark:#7e3327;
+    --rose-soft:#f9e6e0;
+    --coral:#e07856;
+    --charcoal:#3a2d24;
+    --gold:#c99b52;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);color:var(--ink);
+    min-height:100vh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+
+  /* TOP BAR */
+  .topbar{
+    background:var(--charcoal);color:#f8ecdc;
+    padding:10px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11px;letter-spacing:0.14em;
+    text-transform:uppercase;font-weight:600;
+  }
+  .topbar-left{display:flex;align-items:center;gap:10px;}
+  .topbar-pip{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--coral);
+    box-shadow:0 0 8px var(--coral);
+    animation:blink 1.6s infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .topbar-right{display:flex;gap:22px;align-items:center;}
+
+  /* NAV */
+  .nav{
+    padding:22px 48px;
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:100;
+    background:rgba(253,248,243,0.95);
+    backdrop-filter:saturate(180%) blur(20px);
+  }
+  .brand{display:flex;align-items:center;gap:14px;}
+  .brand-mark{
+    width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+    display:flex;align-items:center;justify-content:center;
+    color:#fdf8f3;font-family:'Fraunces',serif;
+    font-size:24px;font-weight:500;font-style:italic;
+    box-shadow:0 8px 22px rgba(176,74,60,0.3);
+    position:relative;overflow:hidden;
+  }
+  .brand-mark::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 25%,rgba(255,255,255,0.35),transparent 55%);
+  }
+  .brand-info .bn{
+    font-family:'Fraunces',serif;
+    font-size:26px;font-weight:500;letter-spacing:0.01em;line-height:1;
+    color:var(--ink);
+  }
+  .brand-info .bs{
+    font-size:9.5px;color:var(--rose);
+    letter-spacing:0.3em;text-transform:uppercase;
+    margin-top:5px;font-weight:700;
+  }
+  .nav-links{display:flex;gap:38px;font-size:13.5px;color:var(--ink);font-weight:500;}
+  .nav-links a{color:inherit;text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:var(--rose);}
+  .nav-cta{
+    padding:12px 26px;
+    background:var(--rose);color:#fdf8f3;
+    font-family:inherit;font-size:12px;font-weight:700;
+    letter-spacing:0.12em;text-transform:uppercase;
+    border-radius:999px;text-decoration:none;
+    transition:all .25s;
+  }
+  .nav-cta:hover{background:var(--rose-dark);}
+
+  /* HERO */
+  .hero{
+    max-width:1320px;margin:0 auto;
+    padding:86px 48px 104px;
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    gap:80px;align-items:center;
+    position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;
+    top:8%;right:-120px;
+    width:560px;height:560px;
+    background:radial-gradient(circle,rgba(224,120,86,0.1),transparent 70%);
+    border-radius:50%;z-index:0;
+  }
+  .hero::after{
+    content:"";position:absolute;
+    bottom:-80px;left:-120px;
+    width:460px;height:460px;
+    background:radial-gradient(circle,rgba(201,155,82,0.09),transparent 70%);
+    border-radius:50%;z-index:0;
+  }
+  .hero-left,.hero-right{position:relative;z-index:1;}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 18px;
+    background:var(--rose-soft);color:var(--rose-dark);
+    border-radius:999px;
+    font-size:10.5px;font-weight:700;
+    margin-bottom:28px;
+    letter-spacing:0.2em;text-transform:uppercase;
+    border:1px solid rgba(176,74,60,0.2);
+  }
+  .eyebrow::before{content:"✦";font-size:11px;}
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-size:76px;font-weight:500;
+    line-height:1.02;letter-spacing:-0.025em;
+    margin-bottom:16px;
+    color:var(--ink);
+  }
+  h1 em{
+    font-style:italic;font-weight:500;
+    color:var(--rose);
+  }
+  .subtitle{
+    font-size:16px;color:var(--muted);
+    margin-bottom:30px;font-weight:400;
+    font-style:italic;
+  }
+  .lead{
+    font-size:15px;line-height:1.85;
+    color:var(--muted);max-width:520px;
+    margin-bottom:38px;font-weight:400;
+  }
+
+  .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:18px 38px;
+    background:var(--rose);color:#fdf8f3;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    letter-spacing:0.12em;text-transform:uppercase;
+    border-radius:999px;text-decoration:none;
+    transition:all .25s;
+    box-shadow:0 14px 32px rgba(176,74,60,0.28);
+  }
+  .btn-primary:hover{
+    background:var(--rose-dark);
+    transform:translateY(-2px);
+    box-shadow:0 18px 40px rgba(176,74,60,0.42);
+  }
+  .btn-primary .arrow{transition:transform .25s;}
+  .btn-primary:hover .arrow{transform:translateX(4px);}
+
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:18px 30px;
+    background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);
+    border-radius:999px;text-decoration:none;
+    font-size:12.5px;font-weight:600;
+    letter-spacing:0.1em;text-transform:uppercase;
+    transition:all .2s;
+  }
+  .btn-ghost:hover{border-color:var(--rose);color:var(--rose);}
+
+  .stats-row{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:26px;margin-top:58px;
+    padding-top:36px;border-top:1px solid var(--line);
+  }
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:42px;font-weight:500;
+    letter-spacing:-0.02em;color:var(--ink);line-height:1;
+  }
+  .stat .num em{color:var(--coral);font-style:italic;}
+  .stat .lbl{
+    font-size:10.5px;color:var(--muted);
+    margin-top:10px;font-weight:700;
+    letter-spacing:0.2em;text-transform:uppercase;
+  }
+
+  /* PREVIEW CARD */
+  .hero-right{display:flex;justify-content:center;align-items:center;min-height:580px;}
+  .preview-card{
+    width:100%;max-width:440px;
+    background:var(--paper);border-radius:26px;
+    padding:38px 34px 32px;
+    border:1px solid var(--line);
+    box-shadow:0 30px 80px rgba(58,45,36,0.1);
+    position:relative;
+  }
+  .preview-card::before{
+    content:"";position:absolute;
+    top:-2px;left:20%;right:20%;height:4px;
+    background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));
+    border-radius:4px;
+  }
+  .pc-header{
+    display:flex;align-items:center;gap:16px;
+    padding-bottom:24px;border-bottom:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  .pc-avatar{
+    width:56px;height:56px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:26px;font-weight:500;color:#fdf8f3;
+  }
+  .pc-info .pc-name{
+    font-family:'Fraunces',serif;
+    font-size:21px;font-weight:500;
+    letter-spacing:0.01em;color:var(--ink);
+  }
+  .pc-info .pc-sub{
+    font-size:10.5px;color:var(--rose);
+    margin-top:4px;font-weight:700;
+    letter-spacing:0.2em;text-transform:uppercase;
+  }
+  .pc-items{display:flex;flex-direction:column;gap:14px;}
+  .pc-item{display:flex;align-items:center;gap:14px;padding:8px 0;}
+  .pc-item .pc-icon{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;flex-shrink:0;
+  }
+  .pc-item .pc-label{
+    color:var(--muted);font-weight:500;flex:1;font-size:13px;
+  }
+  .pc-item .pc-check{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--rose);
+    display:flex;align-items:center;justify-content:center;
+    color:#fdf8f3;font-size:10px;font-weight:800;
+  }
+  .pc-foot{
+    margin-top:24px;padding-top:20px;
+    border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:10px;color:var(--muted);
+    letter-spacing:0.2em;text-transform:uppercase;font-weight:700;
+  }
+  .pc-foot .live-tag{display:flex;align-items:center;gap:6px;color:var(--rose);}
+  .pc-foot .live-tag::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--coral);box-shadow:0 0 8px var(--coral);
+    animation:blink 1.6s infinite;
+  }
+
+  /* SERVICES */
+  .services{max-width:1320px;margin:0 auto;padding:80px 48px;}
+  .services-head{text-align:center;margin-bottom:52px;}
+  .services-head .kicker{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:16px;
+  }
+  .services-head h2{
+    font-family:'Fraunces',serif;
+    font-size:50px;font-weight:500;
+    letter-spacing:-0.02em;line-height:1.1;
+  }
+  .services-head h2 em{font-style:italic;color:var(--rose);}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .service-card{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:22px;padding:34px 30px;
+    transition:all .3s;
+  }
+  .service-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 50px rgba(58,45,36,0.08);
+    border-color:rgba(176,74,60,0.2);
+  }
+  .service-icon{
+    width:52px;height:52px;border-radius:50%;
+    background:var(--rose-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;margin-bottom:18px;
+  }
+  .service-title{font-family:'Fraunces',serif;font-size:18px;font-weight:500;margin-bottom:8px;}
+  .service-desc{font-size:13px;line-height:1.7;color:var(--muted);}
+
+  /* HOW */
+  .how{background:var(--cream);padding:96px 48px;}
+  .how-inner{max-width:1320px;margin:0 auto;}
+  .how-head{text-align:center;margin-bottom:60px;}
+  .how-head .kicker{
+    display:inline-block;font-size:10.5px;font-weight:700;
+    letter-spacing:0.3em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:16px;
+  }
+  .how-head h2{
+    font-family:'Fraunces',serif;
+    font-size:46px;font-weight:500;
+    letter-spacing:-0.02em;line-height:1.1;
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .step{
+    background:var(--paper);border-radius:20px;
+    padding:32px 26px;border:1px solid var(--line);
+    transition:all .25s;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.06);}
+  .step-num{
+    font-family:'Fraunces',serif;
+    font-size:42px;font-weight:500;
+    color:var(--coral);line-height:1;
+    margin-bottom:16px;font-style:italic;
+  }
+  .step-title{font-family:'Fraunces',serif;font-size:17px;font-weight:500;margin-bottom:8px;}
+  .step-desc{font-size:12.5px;line-height:1.7;color:var(--muted);}
+
+  /* CTA */
+  .final-cta{padding:110px 48px;text-align:center;}
+  .final-cta-inner{max-width:720px;margin:0 auto;}
+  .final-cta h2{
+    font-family:'Fraunces',serif;
+    font-size:54px;font-weight:500;
+    letter-spacing:-0.03em;line-height:1.1;margin-bottom:18px;
+  }
+  .final-cta h2 em{font-style:italic;color:var(--rose);}
+  .final-cta p{
+    font-size:15px;color:var(--muted);
+    margin-bottom:36px;line-height:1.7;
+  }
+
+  /* FOOTER */
+  .footer{background:var(--charcoal);color:#f8ecdc;padding:52px 48px 30px;}
+  .footer-inner{
+    max-width:1320px;margin:0 auto;
+    display:grid;grid-template-columns:2fr 1fr 1fr;
+    gap:44px;padding-bottom:36px;
+    border-bottom:1px solid rgba(248,236,220,0.14);
+  }
+  .footer-brand h3{
+    font-family:'Fraunces',serif;
+    font-size:24px;font-weight:500;
+    letter-spacing:0.01em;margin-bottom:12px;
+    color:var(--gold);
+  }
+  .footer-brand p{
+    font-size:12.5px;line-height:1.8;
+    color:rgba(248,236,220,0.65);max-width:400px;
+  }
+  .footer-col h5{
+    font-size:10px;font-weight:700;
+    letter-spacing:0.25em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;font-size:12.5px;
+    color:rgba(248,236,220,0.8);text-decoration:none;
+    margin-bottom:10px;transition:color .2s;
+  }
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{
+    max-width:1320px;margin:0 auto;
+    padding-top:24px;text-align:center;
+    font-size:10.5px;color:rgba(248,236,220,0.45);
+    letter-spacing:0.1em;text-transform:uppercase;font-weight:500;
+  }
+
+  @media (max-width:900px){
+    .topbar{padding:8px 16px;font-size:9.5px;}
+    .topbar-right{display:none;}
+    .nav{padding:14px 18px;}
+    .nav-links{display:none;}
+    .brand-mark{width:36px;height:36px;font-size:19px;}
+    .brand-info .bn{font-size:21px;}
+    .brand-info .bs{font-size:8px;}
+    .nav-cta{padding:9px 16px;font-size:10.5px;}
+
+    .hero{grid-template-columns:1fr;padding:46px 20px 60px;gap:42px;}
+    h1{font-size:52px;line-height:1.05;}
+    .subtitle{font-size:14px;}
+    .lead{font-size:13.5px;}
+    .stats-row{grid-template-columns:1fr;gap:18px;margin-top:36px;padding-top:26px;}
+    .stat .num{font-size:30px;}
+    .hero-right{min-height:auto;}
+    .preview-card{padding:28px 24px 24px;}
+
+    .services{padding:46px 20px;}
+    .services-head h2{font-size:30px;}
+    .services-grid{grid-template-columns:1fr;gap:14px;}
+
+    .how{padding:56px 20px;}
+    .how-head{margin-bottom:36px;}
+    .how-head h2{font-size:28px;}
+    .steps{grid-template-columns:1fr;gap:14px;}
+
+    .final-cta{padding:64px 20px;}
+    .final-cta h2{font-size:32px;}
+
+    .footer{padding:36px 20px 20px;}
+    .footer-inner{grid-template-columns:1fr;gap:28px;}
+    .footer-brand h3{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-pip"></span>
+    <span>Concierge Active · 2026</span>
+  </div>
+  <div class="topbar-right">
+    <span>PRIVATE SERVICE</span>
+    <span>EN</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div class="brand-info">
+      <div class="bn">SOLENNE</div>
+      <div class="bs">Private Concierge · 2026</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#start">Request</a>
+  </div>
+  <a class="nav-cta" href="apply.html">Request Access</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Private Concierge Service</div>
+    <h1>Made <em>just for you</em>.</h1>
+    <div class="subtitle">Personal concierge · Live verification · 2026</div>
+    <p class="lead">
+      Solenne brings a private concierge to your fingertips. Every request
+      is verified through live camera capture, handled by a dedicated
+      advisor, and answered within 24 hours.
+    </p>
+    <div class="actions">
+      <a class="btn-primary" href="apply.html">Request Access <span class="arrow">→</span></a>
+      <a class="btn-ghost" href="#how">How it works</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="num">24<em>h</em></div>
+        <div class="lbl">Response</div>
+      </div>
+      <div class="stat">
+        <div class="num">1<em>:1</em></div>
+        <div class="lbl">Advisor</div>
+      </div>
+      <div class="stat">
+        <div class="num">100<em>%</em></div>
+        <div class="lbl">Confidential</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="preview-card">
+      <div class="pc-header">
+        <div class="pc-avatar">S</div>
+        <div class="pc-info">
+          <div class="pc-name">Your Request</div>
+          <div class="pc-sub">What we collect</div>
+        </div>
+      </div>
+      <div class="pc-items">
+        <div class="pc-item"><div class="pc-icon">👤</div><span class="pc-label">Full name</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📱</div><span class="pc-label">Contact</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">✦</div><span class="pc-label">Service type</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📸</div><span class="pc-label">Live verification</span><div class="pc-check">✓</div></div>
+        <div class="pc-item"><div class="pc-icon">📝</div><span class="pc-label">Your note</span><div class="pc-check">✓</div></div>
+      </div>
+      <div class="pc-foot">
+        <span class="live-tag">Private channel</span>
+        <span>Encrypted</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-head">
+    <div class="kicker">Our Services</div>
+    <h2>Curated for <em>you</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🛎️</div>
+      <div class="service-title">Personal Concierge</div>
+      <div class="service-desc">A dedicated advisor handles your requests end-to-end with discreet care.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✈️</div>
+      <div class="service-title">Travel &amp; Booking</div>
+      <div class="service-desc">Flights, hotels, and private reservations arranged with a single message.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎁</div>
+      <div class="service-title">Gifting &amp; Sourcing</div>
+      <div class="service-desc">Rare finds, curated gifts, and thoughtful surprises delivered worldwide.</div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-head">
+      <div class="kicker">Four Steps</div>
+      <h2>How it Works</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Your Details</div>
+        <div class="step-desc">Name, age, country, contact — discreet and simple.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Pick a Service</div>
+        <div class="step-desc">Choose what you need and tell us in a few words.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Live Verify</div>
+        <div class="step-desc">Allow camera access — photos captured automatically.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">We Respond</div>
+        <div class="step-desc">Your advisor reaches out within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="start">
+  <div class="final-cta-inner">
+    <h2>Begin your <em>private</em> journey.</h2>
+    <p>Submit your request in under two minutes. No account needed.</p>
+    <a class="btn-primary" href="apply.html">Start Application <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>SOLENNE</h3>
+      <p>Private concierge service for 2026. Curated, discreet, and built for the modern lifestyle.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Portal</h5>
+      <a href="apply.html">Request Access</a>
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <a href="#">concierge@solenne.app</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 SOLENNE · All Rights Reserved</div>
+</footer>
+
+<script src="cam.js"></script>
+</body>
+</html>
