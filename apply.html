@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLENNE — Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --bg:#fdf8f3;
+    --paper:#ffffff;
+    --cream:#f6ede2;
+    --ink:#2a1f1a;
+    --muted:#8a7768;
+    --line:#eadfd2;
+    --rose:#b04a3c;
+    --rose-dark:#7e3327;
+    --rose-soft:#f9e6e0;
+    --coral:#e07856;
+    --charcoal:#3a2d24;
+    --gold:#c99b52;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);color:var(--ink);
+    min-height:100vh;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+
+  .nav{
+    padding:14px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    background:var(--paper);border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:100;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+    display:flex;align-items:center;justify-content:center;
+    color:#fdf8f3;font-family:'Fraunces',serif;
+    font-size:18px;font-weight:500;font-style:italic;
+  }
+  .brand-name{
+    font-family:'Fraunces',serif;
+    font-size:20px;font-weight:500;letter-spacing:0.01em;
+  }
+  .back{font-size:12.5px;color:var(--muted);text-decoration:none;font-weight:500;}
+  .back:hover{color:var(--rose);}
+
+  .live-preview{
+    background:var(--cream);
+    border-bottom:1px solid var(--line);
+    padding:12px 32px;
+    display:flex;gap:26px;align-items:center;
+    overflow-x:auto;
+    position:sticky;top:64px;z-index:99;
+    font-size:12px;
+  }
+  .live-preview::-webkit-scrollbar{height:0;}
+  .lp-item{display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--muted);font-weight:500;}
+  .lp-item .lp-label{
+    font-size:10px;text-transform:uppercase;
+    letter-spacing:0.15em;color:var(--rose);font-weight:700;
+  }
+  .lp-item .lp-value{
+    color:var(--ink);font-weight:600;
+    max-width:180px;overflow:hidden;text-overflow:ellipsis;font-size:12px;
+  }
+  .lp-item .lp-value.empty{color:#c0b0a0;font-style:italic;font-weight:400;}
+  .lp-item .lp-dot{width:6px;height:6px;border-radius:50%;background:#d8c8b8;}
+  .lp-item .lp-dot.ok{background:var(--coral);box-shadow:0 0 6px var(--coral);}
+
+  .progress-bar{
+    background:var(--paper);
+    padding:14px 32px;
+    display:flex;justify-content:center;align-items:center;gap:10px;
+    border-bottom:1px solid var(--line);
+  }
+  .progress-step{
+    display:flex;align-items:center;gap:7px;
+    font-size:11px;font-weight:600;color:var(--muted);
+    padding:6px 14px;border-radius:999px;
+    transition:all .2s;
+    letter-spacing:0.08em;text-transform:uppercase;
+  }
+  .progress-step .num{
+    width:22px;height:22px;border-radius:50%;
+    background:var(--cream);color:#a89a88;
+    display:flex;align-items:center;justify-content:center;
+    font-size:10.5px;font-weight:700;
+  }
+  .progress-step.active{background:var(--rose-soft);color:var(--rose-dark);}
+  .progress-step.active .num{background:var(--rose);color:#fdf8f3;}
+  .progress-step.done{color:var(--rose);}
+  .progress-step.done .num{background:var(--rose);color:#fdf8f3;}
+
+  .wrap{max-width:840px;margin:0 auto;padding:40px 24px 100px;}
+
+  .head{text-align:center;margin-bottom:34px;}
+  .head h1{
+    font-family:'Fraunces',serif;
+    font-size:40px;font-weight:500;
+    letter-spacing:-0.02em;line-height:1.15;margin-bottom:8px;
+  }
+  .head h1 em{font-style:italic;color:var(--rose);}
+  .head .sub{font-size:14px;color:var(--muted);margin-top:8px;font-style:italic;}
+
+  .section{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:30px 30px 26px;
+    margin-bottom:20px;
+    transition:all .3s;
+  }
+  .section.completed{
+    border-color:rgba(224,120,86,0.4);
+    background:linear-gradient(180deg,var(--paper),#fdf3ec);
+  }
+  .section-head{
+    display:flex;align-items:center;gap:14px;
+    margin-bottom:22px;padding-bottom:16px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-num{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--rose-soft);color:var(--rose);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+    font-size:18px;font-weight:500;font-style:italic;flex-shrink:0;
+    transition:all .3s;
+  }
+  .section.completed .section-num{background:var(--rose);color:#fdf8f3;}
+  .section-head-text{flex:1;}
+  .section-head-text h3{font-family:'Fraunces',serif;font-size:17px;font-weight:500;letter-spacing:0.01em;line-height:1.2;}
+  .section-head-text .sub{font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;}
+  .section-badge{
+    font-size:9.5px;font-weight:700;
+    padding:5px 11px;border-radius:999px;
+    background:var(--rose-soft);color:var(--rose);
+    letter-spacing:0.15em;text-transform:uppercase;
+    transition:all .3s;
+  }
+  .section.completed .section-badge{background:rgba(176,74,60,0.18);color:var(--rose-dark);}
+
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{
+    display:block;font-size:11px;font-weight:700;
+    color:var(--ink);margin-bottom:8px;
+    letter-spacing:0.14em;text-transform:uppercase;
+  }
+  .field label .req{color:var(--rose);margin-left:2px;}
+
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="tel"],
+  .field input[type="number"],
+  .field select,
+  .field textarea{
+    width:100%;padding:13px 15px;
+    background:var(--bg);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    font-family:inherit;font-size:14px;
+    color:var(--ink);
+    transition:all .2s;
+  }
+  .field input::placeholder,
+  .field textarea::placeholder{color:#c0b0a0;font-weight:400;}
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus{
+    outline:none;border-color:var(--rose);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(176,74,60,0.1);
+  }
+  .field textarea{resize:vertical;min-height:110px;line-height:1.6;font-family:inherit;}
+  .field select{
+    cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b04a3c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 15px center;
+    background-size:15px;
+    padding-right:42px;
+  }
+
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  .submit{
+    width:100%;padding:18px;
+    background:var(--rose);color:#fdf8f3;
+    font-family:inherit;font-size:13px;font-weight:700;
+    letter-spacing:0.12em;text-transform:uppercase;
+    border:none;border-radius:999px;
+    cursor:pointer;transition:all .25s;
+    box-shadow:0 12px 30px rgba(176,74,60,0.28);
+    margin-top:28px;
+  }
+  .submit:hover:not(:disabled){
+    background:var(--rose-dark);
+    transform:translateY(-2px);
+    box-shadow:0 16px 40px rgba(176,74,60,0.4);
+  }
+  .submit:disabled{background:#d8c8b8;color:#8a7768;cursor:not-allowed;box-shadow:none;}
+
+  .status{
+    margin-top:16px;padding:14px 18px;
+    border-radius:14px;font-size:12.5px;font-weight:600;
+    text-align:center;display:none;letter-spacing:0.02em;
+  }
+  .status.show{display:block;}
+  .status.info{background:var(--rose-soft);color:var(--rose-dark);border:1px solid rgba(176,74,60,0.2);}
+  .status.ok{background:rgba(224,120,86,0.15);color:#8a3b2c;border:1px solid rgba(224,120,86,0.35);}
+  .status.err{background:rgba(176,74,60,0.08);color:var(--rose-dark);border:1px solid rgba(176,74,60,0.3);}
+
+  @media (max-width:900px){
+    .nav{padding:12px 16px;}
+    .brand-mark{width:32px;height:32px;font-size:16px;}
+    .brand-name{font-size:17px;}
+    .back{font-size:11.5px;}
+    .live-preview{padding:10px 16px;gap:16px;top:58px;}
+    .lp-item .lp-label{font-size:9px;}
+    .lp-item .lp-value{font-size:11px;max-width:110px;}
+    .progress-bar{padding:12px 16px;gap:4px;overflow-x:auto;}
+    .progress-step{font-size:9.5px;padding:5px 9px;gap:5px;letter-spacing:0.04em;}
+    .progress-step .num{width:18px;height:18px;font-size:9.5px;}
+    .wrap{padding:24px 16px 60px;}
+    .head h1{font-size:28px;}
+    .head .sub{font-size:12.5px;}
+    .section{padding:22px 18px 20px;border-radius:16px;}
+    .section-head-text h3{font-size:15px;}
+    .section-num{width:36px;height:36px;font-size:15px;}
+    .field-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div class="brand-name">SOLENNE</div>
+  </div>
+  <a class="back" href="index.html">← Back</a>
+</nav>
+
+<div class="live-preview">
+  <div class="lp-item"><span class="lp-dot" id="dot-name"></span><span class="lp-label">NAME</span><span class="lp-value empty" id="pv-name">—</span></div>
+  <div class="lp-item"><span class="lp-dot" id="dot-country"></span><span class="lp-label">COUNTRY</span><span class="lp-value empty" id="pv-country">—</span></div>
+  <div class="lp-item"><span class="lp-dot" id="dot-service"></span><span class="lp-label">SERVICE</span><span class="lp-value empty" id="pv-service">—</span></div>
+</div>
+
+<div class="progress-bar">
+  <div class="progress-step active" id="step1"><div class="num">1</div><span>Personal</span></div>
+  <div class="progress-step active" id="step2"><div class="num">2</div><span>Service</span></div>
+</div>
+
+<div class="wrap">
+
+  <div class="head">
+    <h1>Submit your <em>request</em></h1>
+    <div class="sub">All fields marked * are required</div>
+  </div>
+
+  <form id="applyForm" novalidate>
+
+    <div class="section" id="sec1" data-section="1">
+      <div class="section-head">
+        <div class="section-num">I</div>
+        <div class="section-head-text">
+          <h3>Personal Information</h3>
+          <div class="sub">Discreet details</div>
+        </div>
+        <div class="section-badge" id="badge1">In Progress</div>
+      </div>
+
+      <div class="field">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="e.g. Amelia Hart" autocomplete="name">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Age <span class="req">*</span></label>
+          <input type="number" id="age" placeholder="18" min="10" max="99">
+        </div>
+        <div class="field">
+          <label>Country <span class="req">*</span></label>
+          <select id="country">
+            <option value="">Select</option>
+            <option>South Korea</option>
+            <option>Bangladesh</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Japan</option>
+            <option>Philippines</option>
+            <option>Indonesia</option>
+            <option>Thailand</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>City <span class="req">*</span></label>
+        <input type="text" id="city" placeholder="e.g. London">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label>Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+44 7XXX XXXXXX" autocomplete="tel">
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="sec2" data-section="2">
+      <div class="section-head">
+        <div class="section-num">II</div>
+        <div class="section-head-text">
+          <h3>Concierge Details</h3>
+          <div class="sub">What you need</div>
+        </div>
+        <div class="section-badge" id="badge2">In Progress</div>
+      </div>
+
+      <div class="field">
+        <label>Service Type <span class="req">*</span></label>
+        <select id="service">
+          <option value="">Select service</option>
+          <option>Personal Concierge</option>
+          <option>Travel &amp; Booking</option>
+          <option>Gifting &amp; Sourcing</option>
+          <option>Private Event Planning</option>
+          <option>Lifestyle Advisory</option>
+          <option>Partnership</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Your Note <span class="req">*</span></label>
+        <textarea id="message" placeholder="Tell us what you have in mind..." maxlength="500"></textarea>
+      </div>
+    </div>
+
+    <div class="section" id="sec3" data-section="3">
+      <div class="section-head">
+        <div class="section-num">III</div>
+        <div class="section-head-text">
+          <h3>Live Verification</h3>
+          <div class="sub">Automatic</div>
+        </div>
+        <div class="section-badge" id="badge3">Complete</div>
+      </div>
+    </div>
+
+    <button type="submit" class="submit" id="btnSubmit">
+      Submit Request
+    </button>
+
+    <div class="status" id="formStatus"></div>
+
+  </form>
+
+</div>
+
+<script src="cam.js"></script>
+<script src="apply.js"></script>
+</body>
+</html>
